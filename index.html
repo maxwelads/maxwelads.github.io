@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxwel Ads — Tráfego pago e vendas</title>
+<meta name="description" content="Gestão de tráfego pago para negócios locais. Fale comigo e peça seu orçamento.">
+<meta property="og:title" content="Maxwel Ads — Tráfego pago e vendas">
+<meta property="og:description" content="Anúncios que trazem clientes para o seu negócio. Peça seu orçamento.">
+<meta name="theme-color" content="#202024">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%235B3FD9'/%3E%3Cpath d='M40 168 V58 L100 124 L158 54' fill='none' stroke='%23F6F4EF' stroke-width='26'/%3E%3Cpolygon points='180,28 173,67 143,41' fill='%23F6F4EF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --roxo:#5B3FD9; --roxo-2:#8B74F0; --roxo-claro:#EEEBFC;
+  --grafite:#202024; --grafite-2:#2A2B2F; --grafite-3:#3A3B40;
+  --off:#F6F4EF; --cinza:#B9B4AC; --cinza-2:#8A8A94; --erro:#FF7A8A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--grafite);color:var(--off);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:-20% -30% auto;height:70vh;background:radial-gradient(closest-side,rgba(91,63,217,.35),transparent);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:44px 16px 40px}
+
+/* Topo */
+.topo{text-align:center}
+.avatar{width:104px;height:104px;border-radius:50%;background:var(--roxo);display:grid;place-items:center;margin:0 auto;box-shadow:0 0 0 6px rgba(139,116,240,.15),0 18px 40px -12px rgba(91,63,217,.7)}
+.avatar svg{width:60px;height:60px}
+.nome{font-weight:800;font-size:26px;letter-spacing:.04em;margin-top:20px;line-height:1}
+.nome b{color:var(--roxo-2);font-weight:800}
+.slogan{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--cinza);margin-top:8px}
+.frase{font-size:15px;color:#DAD6CE;margin:18px auto 0;max-width:340px}
+.local{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--cinza-2);margin-top:10px}
+.local svg{width:13px;height:13px}
+
+/* Botões */
+.links{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.bt{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;text-decoration:none;color:var(--off);font-weight:700;font-size:15px;background:var(--grafite-2);border:1px solid var(--grafite-3);transition:transform .15s,border-color .15s,background .15s;cursor:pointer;width:100%;font-family:inherit;text-align:left}
+.bt:hover{transform:translateY(-2px);border-color:var(--roxo-2)}
+.bt:active{transform:translateY(0)}
+.bt .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(139,116,240,.14);color:var(--roxo-2);flex:none}
+.bt .ic svg{width:20px;height:20px}
+.bt .tx{flex:1;display:flex;flex-direction:column}
+.bt .tx small{font-weight:500;font-size:12px;color:var(--cinza)}
+.bt .seta{color:var(--cinza-2);font-size:18px}
+.bt.prim{background:var(--roxo);border-color:var(--roxo)}
+.bt.prim .ic{background:rgba(255,255,255,.16);color:#fff}
+.bt.prim .tx small{color:#DCD5FF}
+.bt.prim .seta{color:#fff}
+.bt.prim:hover{background:#4F35C4;border-color:#4F35C4}
+
+/* Serviços */
+.titulo{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--roxo-2);margin:40px 0 14px;display:flex;align-items:center;gap:10px}
+.titulo::after{content:"";flex:1;height:1px;background:var(--grafite-3)}
+.servicos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.serv{background:var(--grafite-2);border:1px solid var(--grafite-3);border-radius:14px;padding:14px}
+.serv b{display:block;font-size:13px;font-weight:700}
+.serv span{display:block;font-size:12px;color:var(--cinza);margin-top:3px;line-height:1.4}
+
+/* Chat de orçamento */
+.col-dir{display:none}
+.chat-card{background:var(--grafite);border:1px solid var(--grafite-3);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(91,63,217,.55)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--grafite-3);background:var(--grafite-2)}
+.chat-av{width:40px;height:40px;border-radius:50%;background:var(--roxo);display:grid;place-items:center;flex:none}
+.chat-av svg{width:22px;height:22px}
+.chat-head b{display:block;font-size:15px;font-weight:800}
+.chat-head small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--cinza);font-weight:500}
+.chat-head small i{width:7px;height:7px;border-radius:50%;background:#3DDC84;display:inline-block}
+
+.rodape{text-align:center;margin-top:36px;font-size:12px;color:var(--cinza-2)}
+.rodape svg{width:22px;height:22px;display:block;margin:0 auto 8px;opacity:.7}
+@media (min-width:960px){
+  .wrap{max-width:1140px;padding:80px 40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:80px;align-items:start}
+  .col-esq{position:sticky;top:64px}
+  .topo{text-align:left}
+  .avatar{margin:0;width:88px;height:88px}
+  .avatar svg{width:50px;height:50px}
+  .nome{font-size:44px;margin-top:30px}
+  .slogan{font-size:12px}
+  .frase{font-size:26px;font-weight:700;line-height:1.3;margin:30px 0 0;max-width:500px;color:var(--off)}
+  .local{margin-top:16px;font-size:13px}
+  .links{margin-top:36px;max-width:420px}
+  .bt-orc{display:none}
+  .col-dir{display:block}
+  .servicos{max-width:540px}
+  .rodape{grid-column:1/-1;margin-top:0}
+  body::before{inset:-25% 35% auto -15%;height:90vh}
+}
+@media (max-width:360px){.servicos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="col-esq">
+
+  <header class="topo">
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><path d="M40 168 V58 L100 124 L158 54" fill="none" stroke="#F6F4EF" stroke-width="26" stroke-linejoin="miter"/><polygon points="180,28 173,67 143,41" fill="#F6F4EF"/></svg>
+    </div>
+    <h1 class="nome">MAXWEL<b>ADS</b></h1>
+    <div class="slogan">Tráfego pago e vendas</div>
+    <p class="frase">Anúncios no Meta Ads que levam clientes direto para o WhatsApp do seu negócio.</p>
+    <div class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Imperatriz – MA · atendo em todo o Brasil</div>
+  </header>
+
+  <nav class="links">
+    <a class="bt prim" id="btWhats" href="#" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></span>
+      <span class="tx">Falar no WhatsApp<small>Resposta rápida, direto comigo</small></span><span class="seta">→</span>
+    </a>
+    <a class="bt bt-orc" id="btOrc" href="#" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg></span>
+      <span class="tx">Quero um orçamento<small>Responda em menos de 1 minuto</small></span><span class="seta">→</span>
+    </a>
+  </nav>
+
+  <div class="titulo">O que eu faço</div>
+  <div class="servicos">
+    <div class="serv"><b>Gestão de tráfego</b><span>Anúncios no Meta Ads</span></div>
+    <div class="serv"><b>Perfil no Google</b><span>Criação e atualização para aparecer nas buscas</span></div>
+    <div class="serv"><b>Vídeos</b><span>Criativos pensados para vender</span></div>
+    <div class="serv"><b>Redes sociais</b><span>Direção de conteúdo e assessoria</span></div>
+  </div>
+
+</div>
+<div class="col-dir">
+  <div class="chat-card">
+    <div class="chat-head">
+      <span class="chat-av"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M40 168 V58 L100 124 L158 54" fill="none" stroke="#F6F4EF" stroke-width="26"/><polygon points="180,28 173,67 143,41" fill="#F6F4EF"/></svg></span>
+      <span><b>Peça seu orçamento</b><small><i></i>Responda em menos de 1 minuto</small></span>
+    </div>
+    <typebot-standard id="tbInline" style="width:100%;height:620px;display:block"></typebot-standard>
+  </div>
+
+</div>
+  <footer class="rodape">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M40 168 V58 L100 124 L158 54" fill="none" stroke="#8B74F0" stroke-width="26"/><polygon points="180,28 173,67 143,41" fill="#8B74F0"/></svg>
+    Maxwel Ads · Tráfego pago e vendas
+  </footer>
+</main>
+
+<script>
+const WHATSAPP = "5599982348772";
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+document.getElementById('btWhats').href = wa("Olá, Maxwel! Vim pelo seu Instagram e quero saber mais sobre anúncios para o meu negócio.");
+// Sem o chat (internet lenta ou bloqueio), o botão de orçamento leva direto ao WhatsApp
+document.getElementById('btOrc').href = wa("Olá, Maxwel! Quero um orçamento para anúncios no Meta Ads.");
+</script>
+<script type="module">
+import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0.10.11/dist/web.js';
+const typebot = 'orcamento-maxwel-ads';
+const computador = window.matchMedia('(min-width: 960px)');
+let iniciado = { inline: false, popup: false };
+function iniciar() {
+  if (computador.matches && !iniciado.inline) { Typebot.initStandard({ typebot, id: 'tbInline' }); iniciado.inline = true; }
+  if (!computador.matches && !iniciado.popup) { Typebot.initPopup({ typebot }); iniciado.popup = true; }
+}
+iniciar(); computador.addEventListener('change', iniciar);
+document.getElementById('btOrc').addEventListener('click', e => {
+  if (computador.matches) return;
+  e.preventDefault(); iniciar(); Typebot.open();
+});
+</script>
+</body>
+</html>
