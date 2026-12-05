@@ -163,20 +163,33 @@ document.getElementById('btOrc').href = wa("Olá, Maxwel! Quero um orçamento pa
 <script type="module">
 import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0.10.11/dist/web.js';
 const typebot = 'orcamento-maxwel-ads';
-// Pixel: Lead quando a pessoa responde a última pergunta do chat (9 respostas no total),
-// logo antes de ser levada ao WhatsApp. Se mudar a quantidade de perguntas, ajuste RESPOSTAS_LEAD.
-const RESPOSTAS_LEAD = 9;
-let respostas = 0, leadEnviado = false;
-const onAnswer = () => {
-  respostas++;
-  if (respostas === 1 && window.fbq) fbq('trackCustom', 'IniciouOrcamento');
-  if (respostas >= RESPOSTAS_LEAD && !leadEnviado && window.fbq) { fbq('track', 'Lead'); leadEnviado = true; }
+// Origem do lead (UTMs): lê da URL e guarda por 30 dias, para não perder a origem
+// se a pessoa voltar depois direto pelo endereço.
+const CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+const params = new URLSearchParams(location.search);
+let utm = {};
+try { utm = JSON.parse(localStorage.getItem('mx_utm') || '{}'); if (Date.now() - (utm._t || 0) > 30 * 864e5) utm = {}; } catch (e) {}
+if (CHAVES.some(k => params.get(k))) {
+  utm = { _t: Date.now() };
+  CHAVES.forEach(k => { if (params.get(k)) utm[k] = params.get(k); });
+  try { localStorage.setItem('mx_utm', JSON.stringify(utm)); } catch (e) {}
+}
+const prefilledVariables = {};
+CHAVES.forEach(k => { if (utm[k]) prefilledVariables[k] = utm[k]; });
+
+// Pixel: IniciouOrcamento na 1ª resposta; Lead quando responde a última pergunta do chat
+// (bloco "Quer contar mais alguma coisa?"), logo antes de ir para o WhatsApp.
+const BLOCO_ULTIMA_PERGUNTA = 'bxmxads2';
+let respondeu = false, leadEnviado = false;
+const onAnswer = ({ blockId } = {}) => {
+  if (!respondeu && window.fbq) { fbq('trackCustom', 'IniciouOrcamento'); respondeu = true; }
+  if (blockId === BLOCO_ULTIMA_PERGUNTA && !leadEnviado && window.fbq) { fbq('track', 'Lead'); leadEnviado = true; }
 };
 const computador = window.matchMedia('(min-width: 960px)');
 let iniciado = { inline: false, popup: false };
 function iniciar() {
-  if (computador.matches && !iniciado.inline) { Typebot.initStandard({ typebot, id: 'tbInline', onAnswer }); iniciado.inline = true; }
-  if (!computador.matches && !iniciado.popup) { Typebot.initPopup({ typebot, onAnswer }); iniciado.popup = true; }
+  if (computador.matches && !iniciado.inline) { Typebot.initStandard({ typebot, id: 'tbInline', onAnswer, prefilledVariables }); iniciado.inline = true; }
+  if (!computador.matches && !iniciado.popup) { Typebot.initPopup({ typebot, onAnswer, prefilledVariables }); iniciado.popup = true; }
 }
 iniciar(); computador.addEventListener('change', iniciar);
 document.getElementById('btOrc').addEventListener('click', e => {
