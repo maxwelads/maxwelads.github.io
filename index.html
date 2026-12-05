@@ -89,6 +89,18 @@ body::before{content:"";position:fixed;inset:-20% -30% auto;height:70vh;backgrou
 }
 @media (max-width:360px){.servicos{grid-template-columns:1fr}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1934780377889043');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1934780377889043&ev=PageView&noscript=1"></noscript>
+<!-- Fim Meta Pixel -->
 </head>
 <body>
 <main class="wrap">
@@ -143,6 +155,7 @@ body::before{content:"";position:fixed;inset:-20% -30% auto;height:70vh;backgrou
 <script>
 const WHATSAPP = "5599982348772";
 const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+document.getElementById('btWhats').addEventListener('click', () => window.fbq && fbq('track', 'Contact'));
 document.getElementById('btWhats').href = wa("Olá, Maxwel! Vim pelo seu Instagram e quero saber mais sobre anúncios para o meu negócio.");
 // Sem o chat (internet lenta ou bloqueio), o botão de orçamento leva direto ao WhatsApp
 document.getElementById('btOrc').href = wa("Olá, Maxwel! Quero um orçamento para anúncios no Meta Ads.");
@@ -150,15 +163,25 @@ document.getElementById('btOrc').href = wa("Olá, Maxwel! Quero um orçamento pa
 <script type="module">
 import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0.10.11/dist/web.js';
 const typebot = 'orcamento-maxwel-ads';
+// Pixel: Lead quando a pessoa responde a última pergunta do chat (9 respostas no total),
+// logo antes de ser levada ao WhatsApp. Se mudar a quantidade de perguntas, ajuste RESPOSTAS_LEAD.
+const RESPOSTAS_LEAD = 9;
+let respostas = 0, leadEnviado = false;
+const onAnswer = () => {
+  respostas++;
+  if (respostas === 1 && window.fbq) fbq('trackCustom', 'IniciouOrcamento');
+  if (respostas >= RESPOSTAS_LEAD && !leadEnviado && window.fbq) { fbq('track', 'Lead'); leadEnviado = true; }
+};
 const computador = window.matchMedia('(min-width: 960px)');
 let iniciado = { inline: false, popup: false };
 function iniciar() {
-  if (computador.matches && !iniciado.inline) { Typebot.initStandard({ typebot, id: 'tbInline' }); iniciado.inline = true; }
-  if (!computador.matches && !iniciado.popup) { Typebot.initPopup({ typebot }); iniciado.popup = true; }
+  if (computador.matches && !iniciado.inline) { Typebot.initStandard({ typebot, id: 'tbInline', onAnswer }); iniciado.inline = true; }
+  if (!computador.matches && !iniciado.popup) { Typebot.initPopup({ typebot, onAnswer }); iniciado.popup = true; }
 }
 iniciar(); computador.addEventListener('change', iniciar);
 document.getElementById('btOrc').addEventListener('click', e => {
   if (computador.matches) return;
+  if (window.fbq) fbq('trackCustom', 'AbriuOrcamento');
   e.preventDefault(); iniciar(); Typebot.open();
 });
 </script>
